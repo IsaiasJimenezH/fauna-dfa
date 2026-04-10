@@ -3,7 +3,7 @@ cached_method==0.1.0
 frozendict==2.4.7
 networkx==3.6.1
 packaging==26.0
-pygraphviz @ file:///D:/bld/pygraphviz_1768734822070/work
+pygraphviz
 setuptools==82.0.1
 typing_extensions==4.15.0
 wheel==0.46.3
