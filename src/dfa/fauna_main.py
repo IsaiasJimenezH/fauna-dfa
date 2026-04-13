@@ -21,3 +21,14 @@ def visualizar_automata(json_path):
             G.add_node(state, shape='doublecircle')
         else:
             G.add_node(state, shape='circle')
+    
+    for state, transitions in automata['transitions'].items():
+        for symbol, next_state in transitions.items():
+            G.add_edge(state, next_state, label=symbol)
+    
+    output_path = json_path.replace('.json', '.png')
+    G.draw(output_path, prog='dot', format='png')
+    print(f"Imagen guardada en: {output_path}")
+
+if __name__ == '__main__':
+    visualizar_automata(sys.argv[1])
