@@ -1,0 +1,13 @@
+{
+   "description": "Validar el uso de la tarjeta SINPE en un bus, la entrada y salida se deben alternar.",
+   "states": ["q0", "q1", "q2"],
+   "alphabet": ["E", "S"],
+   "transitions": {
+
+    "q0": {"E": "q1", "S": "q2"},
+    "q1": {"E": "q2", "S": "q0"},
+    "q2": {"E": "q2", "S": "q2"}
+   },
+    "initial_state": "q0",
+    "final_states": ["q0"]
+}
