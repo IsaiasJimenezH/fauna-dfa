@@ -14,4 +14,5 @@ def test_genera_png():
     assert os.path.exists('examples\\automata1.png'), "El PNG no fue generado"
     print("Prueba exitosa: PNG generado correctamente")
 
-test_genera_png()
+if __name__ == '__main__':
+    test_genera_png()
