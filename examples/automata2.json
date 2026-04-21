@@ -1,5 +1,6 @@
 
 {
+  "description": "Autómata que reconoce cadenas con cantidad de 1 múltiplo de 3.",
   "states": ["q0", "q1", "q2"],
   "alphabet": ["0", "1"],
   "transitions": {
