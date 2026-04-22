@@ -31,4 +31,14 @@ def visualizar_automata(json_path):
     print(f"Imagen guardada en: {output_path}")
 
 if __name__ == '__main__':
-    visualizar_automata(sys.argv[1])
+    if len(sys.argv) != 2:
+        print("Uso: python src\\dfa\\fauna_main.py examples\\automata1.json")
+        sys.exit(1)
+    try:
+        visualizar_automata(sys.argv[1])
+    except FileNotFoundError:
+        print("Error: no se encontró el archivo JSON indicado.")
+        sys.exit(1)
+    except json.JSONDecodeError:
+        print("Error: el archivo no contiene un JSON válido.")
+        sys.exit(1)
