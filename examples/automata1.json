@@ -1,4 +1,3 @@
-
 {
   "description": "Autómata que reconoce la secuencia 201.",
   "states": ["q0", "q1", "q2", "q3"],
