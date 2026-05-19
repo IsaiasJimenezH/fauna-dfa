@@ -2,7 +2,7 @@
 
 ## Descripción
 FAuna es una aplicación de consola desarrollada en Python que permite leer autómatas finitos 
-definidos en formato JSON y visualizarlos como imágenes PNG usando pygraphviz.
+definidos en formato JSON, visualizarlos y analizarlos como imágenes PNG usando pygraphviz.
 
 ## Contexto
 Proyecto grupal del curso EIF203 Estructuras Discretas, Escuela de Informática, 
@@ -15,16 +15,36 @@ Universidad Nacional (UNA). Semestre I-2026.
 - José Gabriel Ismaiel Salas
 
 ## Estado Actual
-Sprint 1:
+Sprint 1 completado:
 - Estructura del proyecto configurada en Git/GitHub.
 - Módulo `fauna_main.py` funcional: lee autómatas en JSON y genera PNG.
 - Tres autómatas de ejemplo incluidos en `examples/`.
 - Documentación automática generada con Sphinx en carpeta `html/`.
 
-## Forma de Uso
-1. Instalar dependencias: pip install -r requirements.txt
-2. Ejecutar desde la raíz del proyecto: python src\dfa\fauna_main.py examples\automata1.json
-3. El PNG se genera en la misma carpeta del JSON.
+## Requisitos del sistema
+- Windows 10 o superior.
+- Python 3.13.x - si no se tiene instalado, puede descargarse desde su web oficial:
+  https://www.python.org/downloads/, durante su instalación se debe activar la opción:
+  "Add Python to PATH".
+- Como una alternativa, y si no se desea instalar Python directamente, se puede utilizar anaconda:
+  https://www.anaconda.com/download, el cual incluye Python y todo un entorno aíslado que no afecta el sistema.
+- Graphviz - requerido por la librería pygrahviz. Se debe descargar desde:
+  https://graphviz.org/download/, y durante su instalación también se debe seleccionar la opción:
+  "Add Graphviz to system PATH".
+
+## Instalación
+1. Clonar el repositorio o descomprimir el ZIP en una carpeta local.
+2. Abrir la consola CMD o de Powershell en la raíz del proyecto.
+3. Crear un entorno virtual, esto es recomendado para no sobreponer ni comprometer alguna          instalación o configuración de Python ya incluída en el equipo, esto se realiza mediante los siguientes comandos:
+    python -m venv venv
+    venv\Scripts\activate
+4. Instalar las dependencias: pip install -r requirements.txt
+5. El siguiente paso es opcional, sólo en caso de que la carpeta principal de fauna no sea el directorio actual, se escribe: cd fauna.
+
+## Forma de uso
+1. Desde un CMD o Powershell abierto en la raíz del proyecto, se deberá ejecutar:
+python src\dfa\fauna_main.py examples\"nombre-del-archivo-automata.json"
+Se debe aclarar que, lo que se encuentra dentro de "" cambia al nombre del archivo del autómata que deseamos ejecutar, por ejemplo: python src\dfa\fauna_main.py examples\automata1.json
 
 ## Declaración Jurada de uso de IA
 Se utilizó inteligencia artificial (Claude de Anthropic) como herramienta de apoyo durante 
