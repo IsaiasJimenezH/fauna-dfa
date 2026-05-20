@@ -9,6 +9,11 @@ Semestre: I-2026
 def run_dfa(dfa, input_string, trace=False):
     """
     Ejecuta un DFA con una cadena de entrada.
+
+    Procesa cada símbolo de la cadena aplicando la función de transición δ.
+    Si ``trace`` es True, imprime el recorrido completo de estados durante
+    la ejecución, útil para depuración y visualización del proceso.
+    
     :param dfa: Instancia de la clase DFA.
     :param input_string: Cadena que se desea evaluar.
     :param trace: Si es True, muestra el paso a paso de la ejecución.
