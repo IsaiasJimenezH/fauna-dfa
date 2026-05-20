@@ -1,5 +1,5 @@
 """
-Módulo que define el modelo de un Autómata Finito Determinista (DFA).
+Módulo para ejecutar un DFA con una cadena de entrada y mostrar tracing
 Curso: EIF203 Estructuras Discretas
 Universidad Nacional (UNA)
 Autores: Isabel Salazar Castillo, Isaias Jiménez Herrera, José Daniel Morales Moreno y José Gabriel Ismaiel Salas
