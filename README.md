@@ -1,8 +1,13 @@
 # FAuna - Experimentos con Autómatas Finitos
 
 ## Descripción
-FAuna es una aplicación de consola desarrollada en Python que permite leer autómatas finitos 
-definidos en formato JSON, visualizarlos y analizarlos como imágenes PNG usando pygraphviz.
+FAuna es una aplicación de consola desarrollada en Python que permite leer autómatas finitos finitos deterministas, conocidos como DFA.
+
+En el Sprint 1, el proyecto permitió leer autómatas definidos en formato JSON y generar una visualización PNG.
+
+En el Sprint 2, el proyecto evoluciona para usar un modelo propio de DFA. Este modelo permite representar autómatas sin depender de `automata-lib` para crearlos, ejecutarlos o analizarlos. La aplicación permite ejecutar autómatas con cadenas de entrada, mostrar tracing, analizar propiedades del DFA, visualizar autómatas y compilar autómatas extendidos a DFA estándar.
+
+
 
 ## Contexto
 Proyecto grupal del curso EIF203 Estructuras Discretas, Escuela de Informática, 
@@ -15,11 +20,18 @@ Universidad Nacional (UNA). Semestre I-2026.
 - José Gabriel Ismaiel Salas
 
 ## Estado Actual
-Sprint 1 completado:
+### Sprint 1 completado:
 - Estructura del proyecto configurada en Git/GitHub.
 - Módulo `fauna_main.py` funcional: lee autómatas en JSON y genera PNG.
 - Tres autómatas de ejemplo incluidos en `examples/`.
 - Documentación automática generada con Sphinx en carpeta `html/`.
+
+### Sprint 2
+- Modelo propio de DFA implementado en `model.py`.
+- Ejecución de DFA estándar implementada en `runner.py`.
+- Pruebas iniciales para `model.py` y `runner.py`.
+- Módulos base creados para `analysis.py` y `compiler.py`.
+- Pendiente o en desarrollo: integración completa de comandos `run`, `analize`, `view` y `compile`.
 
 ## Requisitos del sistema
 - Windows 10 o superior.
@@ -28,7 +40,7 @@ Sprint 1 completado:
   "Add Python to PATH".
 - Como una alternativa, y si no se desea instalar Python directamente, se puede utilizar anaconda:
   https://www.anaconda.com/download, el cual incluye Python y todo un entorno aíslado que no afecta el sistema.
-- Graphviz - requerido por la librería pygrahviz. Se debe descargar desde:
+- Graphviz - requerido por la librería pygraphviz. Se debe descargar desde:
   https://graphviz.org/download/, y durante su instalación también se debe seleccionar la opción:
   "Add Graphviz to system PATH".
 
