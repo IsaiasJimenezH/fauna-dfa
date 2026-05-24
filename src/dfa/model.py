@@ -127,32 +127,6 @@ class DFA:
         """
         return state in self.final_states
 
-    def accepts(self, input_string):
-        """
-        Verifica si el DFA acepta una cadena de entrada dada.
-
-        Procesa cada símbolo de la cadena aplicando la función de transición.
-        Retorna False si encuentra un símbolo fuera del alfabeto o una
-        transición no definida.
-
-        :param input_string: Cadena de entrada a verificar.
-        :type input_string: str
-        :return: True si el DFA acepta la cadena, False en caso contrario.
-        :rtype: bool
-        """
-        current_state = self.initial_state
-
-        for symbol in input_string:
-            if not self.has_symbol(symbol):
-                return False
-
-            if not self.has_transition(current_state, symbol):
-                return False
-
-            current_state = self.next_state(current_state, symbol)
-
-        return self.is_final(current_state)
-
     def __str__(self):
         """
         Devuelve una representación en cadena del DFA.

@@ -89,25 +89,17 @@ def test_model_checks_final_states_correctly():
     assert dfa.is_final("q2") is False
 
 
-def test_model_accepts_valid_strings():
+def test_model_string_representation_contains_main_data():
     """
-    Verifica que el modelo propio acepte cadenas válidas.
-    """
-    dfa = create_test_dfa()
-
-    assert dfa.accepts("") is True
-    assert dfa.accepts("0") is True
-    assert dfa.accepts("111") is True
-    assert dfa.accepts("10101") is True
-
-
-def test_model_rejects_invalid_strings():
-    """
-    Verifica que el modelo propio rechace cadenas inválidas.
+    Verifica que la representación en texto del modelo incluya los datos principales del DFA.
     """
     dfa = create_test_dfa()
+    text = str(dfa)
 
-    assert dfa.accepts("1") is False
-    assert dfa.accepts("11") is False
-    assert dfa.accepts("1111") is False
-    assert dfa.accepts("112") is False
+    assert "DFA" in text
+    assert "q0" in text
+    assert "q1" in text
+    assert "q2" in text
+    assert "Alfabeto" in text
+    assert "Estado inicial" in text
+    assert "Estados de aceptación" in text

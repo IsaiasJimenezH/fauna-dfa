@@ -23,7 +23,7 @@ def run_dfa(dfa, input_string, trace=False):
     current_state = dfa.initial_state
     if trace:
         print(f"Estado inicial: {current_state}")
-    for symbol in input_string: #Este for valida que el símbolo pertenezca al alfabeto, revisa transición, calcula siguiente estado y actualiza estado
+    for symbol in input_string:
         if not dfa.has_symbol(symbol):
             if trace:
                 print(f"Símbolo inválido: {symbol}")
@@ -43,6 +43,6 @@ def run_dfa(dfa, input_string, trace=False):
             print("Resultado: Accepted")
         else:
             print("Resultado: Rejected")
-            
+
     return accepted
 
