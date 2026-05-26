@@ -5,40 +5,178 @@ Universidad Nacional (UNA)
 Autores: Isabel Salazar Castillo, Isaias Jiménez Herrera, José Daniel Morales Moreno y José Gabriel Ismaiel Salas
 Semestre: I-2026
 """
-import sys
+import argparse
 import json
+import sys
+
 import pygraphviz as pgv
 
-def visualizar_automata(json_path):
-    """Lee un autómata en JSON y genera una imagen PNG."""
-    with open(json_path, 'r') as archivo:
-        automata = json.load(archivo)
+from src.dfa.analysis import missing_transitions, unreachable_states, useless_states
+from src.dfa.model import DFA
+from src.dfa.runner import run_dfa
 
-    G = pgv.AGraph(directed=True)
 
-    for state in automata['states']:
-        if state in automata['final_states']:
-            G.add_node(state, shape='doublecircle')
+def visualizar_automata(json_path, output_format="png"):
+    """
+    Lee un DFA desde JSON usando el modelo propio y genera una imagen.
+    :param json_path: Ruta del archivo JSON del DFA.
+    :param output_format: Formato de salida de la imagen.
+    :return: Ruta del archivo generado.
+    """
+    dfa = DFA.from_json(json_path)
+    graph = pgv.AGraph(directed=True)
+
+    graph.add_node("", shape="none")
+    graph.add_edge("", dfa.initial_state)
+
+    for state in dfa.states:
+        if state in dfa.final_states:
+            graph.add_node(state, shape="doublecircle")
         else:
-            G.add_node(state, shape='circle')
-    
-    for state, transitions in automata['transitions'].items():
-        for symbol, next_state in transitions.items():
-            G.add_edge(state, next_state, label=symbol)
-    
-    output_path = json_path.replace('.json', '.png')
-    G.draw(output_path, prog='dot', format='png')
-    print(f"Imagen guardada en: {output_path}")
+            graph.add_node(state, shape="circle")
 
-if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        print("Uso: python src\\dfa\\fauna_main.py examples\\automata1.json")
-        sys.exit(1)
+    for state, transitions in dfa.transitions.items():
+        for symbol, next_state in transitions.items():
+            graph.add_edge(state, next_state, label=symbol)
+
+    output_path = json_path.replace(".json", f".{output_format}")
+    graph.draw(output_path, prog="dot", format=output_format)
+    print(f"Imagen guardada en: {output_path}")
+    return output_path
+
+def run_command(args):
+    """
+    Ejecuta el comando run sobre un DFA estándar.
+
+    :param args: Argumentos recibidos desde consola.
+    :return: None.
+    """
+    dfa = DFA.from_json(args.json_path)
+    accepted = run_dfa(dfa, args.input, args.trace)
+
+    if accepted:
+        print("Accepted")
+    else:
+        print("Rejected")
+
+
+def analize_command(args):
+    """
+    Ejecuta el comando analize sobre un DFA estándar.
+
+    :param args: Argumentos recibidos desde consola.
+    :return: None.
+    """
+    dfa = DFA.from_json(args.json_path)
+
+    if args.complete:
+        missing = missing_transitions(dfa)
+        if missing:
+            print("Transiciones faltantes:")
+            for state, symbol in missing:
+                print(f"{state} con {symbol}")
+        else:
+            print("El DFA es completo.")
+
+    if args.unreachable:
+        states = unreachable_states(dfa)
+        if states:
+            print("Estados inalcanzables:")
+            for state in states:
+                print(state)
+        else:
+            print("No hay estados inalcanzables.")
+
+    if args.useless:
+        states = useless_states(dfa)
+        if states:
+            print("Estados inútiles:")
+            for state in states:
+                print(state)
+        else:
+            print("No hay estados inútiles.")
+
+    if not args.complete and not args.unreachable and not args.useless:
+        print("Debe indicar una opción de análisis: --complete, --unreachable o --useless.")
+
+
+def compile_command(args):
+    """
+    Ejecuta el comando compile.
+
+    Esta función queda como punto de conexión para compiler.py.
+
+    :param args: Argumentos recibidos desde consola.
+    :return: None.
+    """
+    print("Comando compile pendiente de conectar con compiler.py.")
+    print(f"Entrada: {args.input_json}")
+    print(f"Salida: {args.o}")
+
+
+def build_parser():
+    """
+    Construye el parser de comandos de FAUna.
+
+    :return: Parser configurado con los comandos del proyecto.
+    """
+    parser = argparse.ArgumentParser(
+        description="FAUna: aplicación de consola para trabajar con DFA."
+    )
+
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subparsers.add_parser("run", help="Ejecuta un DFA con una cadena de entrada.")
+    run_parser.add_argument("--input", required=True, help="Cadena de entrada que se desea evaluar.")
+    run_parser.add_argument("--trace", action="store_true", help="Muestra el recorrido paso a paso.")
+    run_parser.add_argument("json_path", help="Ruta del archivo JSON del DFA.")
+
+    view_parser = subparsers.add_parser("view", help="Genera una imagen del DFA.")
+    view_parser.add_argument("--format", default="png", help="Formato de salida. Por defecto: png.")
+    view_parser.add_argument("json_path", help="Ruta del archivo JSON del DFA.")
+
+    analize_parser = subparsers.add_parser("analize", help="Analiza propiedades de un DFA.")
+    analize_parser.add_argument("--complete", action="store_true", help="Revisa transiciones faltantes.")
+    analize_parser.add_argument("--unreachable", action="store_true", help="Muestra estados inalcanzables.")
+    analize_parser.add_argument("--useless", action="store_true", help="Muestra estados inútiles.")
+    analize_parser.add_argument("json_path", help="Ruta del archivo JSON del DFA.")
+
+    compile_parser = subparsers.add_parser("compile", help="Compila un DFA extendido a DFA estándar.")
+    compile_parser.add_argument("input_json", help="Ruta del DFA extendido.")
+    compile_parser.add_argument("--o", required=True, help="Ruta del DFA estándar generado.")
+
+    return parser
+
+
+def main():
+    """
+    Punto de entrada principal de FAUna.
+
+    :return: None.
+    """
+    parser = build_parser()
+    args = parser.parse_args()
+
     try:
-        visualizar_automata(sys.argv[1])
+        if args.command == "run":
+            run_command(args)
+        elif args.command == "view":
+            visualizar_automata(args.json_path, args.format)
+        elif args.command == "analize":
+            analize_command(args)
+        elif args.command == "compile":
+            compile_command(args)
     except FileNotFoundError:
         print("Error: no se encontró el archivo JSON indicado.")
         sys.exit(1)
+
     except json.JSONDecodeError:
         print("Error: el archivo no contiene un JSON válido.")
         sys.exit(1)
+    except KeyError as error:
+        print(f"Error: falta una llave requerida en el JSON: {error}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
