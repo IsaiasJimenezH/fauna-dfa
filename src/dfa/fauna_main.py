@@ -9,11 +9,14 @@ import argparse
 import json
 import sys
 
-import pygraphviz as pgv
-
-from src.dfa.analysis import missing_transitions, unreachable_states, useless_states
-from src.dfa.model import DFA
-from src.dfa.runner import run_dfa
+try:
+    from src.dfa.analysis import missing_transitions, unreachable_states, useless_states
+    from src.dfa.model import DFA
+    from src.dfa.runner import run_dfa
+except ModuleNotFoundError:
+    from analysis import missing_transitions, unreachable_states, useless_states
+    from model import DFA
+    from runner import run_dfa
 
 
 def visualizar_automata(json_path, output_format="png"):
@@ -23,6 +26,7 @@ def visualizar_automata(json_path, output_format="png"):
     :param output_format: Formato de salida de la imagen.
     :return: Ruta del archivo generado.
     """
+    import pygraphviz as pgv
     dfa = DFA.from_json(json_path)
     graph = pgv.AGraph(directed=True)
 
