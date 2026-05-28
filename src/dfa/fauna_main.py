@@ -30,8 +30,9 @@ def visualizar_automata(json_path, output_format="png"):
     dfa = DFA.from_json(json_path)
     graph = pgv.AGraph(directed=True)
 
-    graph.add_node("", shape="none")
-    graph.add_edge("", dfa.initial_state)
+    start_node = "__start__"
+    graph.add_node(start_node, label="", shape="none", width="0", height="0")
+    graph.add_edge(start_node, dfa.initial_state)
 
     for state in dfa.states:
         if state in dfa.final_states:
