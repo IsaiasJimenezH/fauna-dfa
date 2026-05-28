@@ -1,13 +1,16 @@
 {
-   "description": "Validar el uso de la tarjeta SINPE en un bus, la entrada y salida se deben alternar.",
-   "states": ["q0", "q1", "q2"],
-   "alphabet": ["E", "S"],
-   "transitions": {
-
-    "q0": {"E": "q1", "S": "q2"},
-    "q1": {"E": "q2", "S": "q0"},
-    "q2": {"E": "q2", "S": "q2"}
-   },
-    "initial_state": "q0",
-    "final_states": ["q0"]
+  "description": "Valida un formato básico de correo electrónico.",
+  "states": ["q0", "q1", "q2", "q3", "q4", "q5", "q6"],
+  "alphabet": ["[a-z]|[A-Z]|[0-9]|$|_", "\\.", "@"],
+  "transitions": {
+    "q0": {"[a-z]|[A-Z]|[0-9]|$|_": "q1"},
+    "q1": {"[a-z]|[A-Z]|[0-9]|$|_": "q1", "\\.": "q2", "@": "q3"},
+    "q2": {"[a-z]|[A-Z]|[0-9]|$|_": "q1"},
+    "q3": {"[a-z]|[A-Z]|[0-9]|$|_": "q4"},
+    "q4": {"[a-z]|[A-Z]|[0-9]|$|_": "q4", "\\.": "q5"},
+    "q5": {"[a-z]|[A-Z]|[0-9]|$|_": "q4"},
+    "q6": {}
+  },
+  "initial_state": "q0",
+  "final_states": ["q4"]
 }

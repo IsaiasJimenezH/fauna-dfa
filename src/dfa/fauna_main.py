@@ -106,16 +106,20 @@ def analize_command(args):
 
 def compile_command(args):
     """
-    Ejecuta el comando compile.
-
-    Esta función queda como punto de conexión para compiler.py.
+    Ejecuta el comando compile: convierte un DFA extendido a uno estándar.
 
     :param args: Argumentos recibidos desde consola.
     :return: None.
     """
-    print("Comando compile pendiente de conectar con compiler.py.")
-    print(f"Entrada: {args.input_json}")
-    print(f"Salida: {args.o}")
+    try:
+        from src.dfa.compiler import compile_dfa
+    except ModuleNotFoundError:
+        from compiler import compile_dfa
+
+    dfa = DFA.from_json(args.input_json)
+    compiled = compile_dfa(dfa)
+    compiled.to_json(args.o)
+    print(f"DFA compilado guardado en: {args.o}")
 
 
 def build_parser():
