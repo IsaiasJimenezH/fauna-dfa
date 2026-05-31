@@ -12,9 +12,9 @@ from model import DFA
 
 # Vocabulario estándar
 VOCABULARY = (
-    list(string.ascii_letters) + # a-z, A-Z
-    list(string.digits) + # 0-9
-    [' ', '\t', '\n', '.', '\\', '[', ']', '-', '^', '@', '$', '_'] # caracteres permitidos.
+    list(string.ascii_letters) +   # a-z, A-Z
+    list(string.digits) +           # 0-9
+    [' ', '\t', '\n', '.', '\\', '[', ']', '-', '^', '@', '$', '_', '#']
 )
 
 def _split_or(s):

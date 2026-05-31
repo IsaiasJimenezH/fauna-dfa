@@ -1,13 +1,17 @@
 {
-  "description": "Autómata que reconoce la secuencia 201.",
-  "states": ["q0", "q1", "q2", "q3"],
-  "alphabet": ["0", "1", "2"],
+  "description": "Valida un código de color hexadecimal en formato #RRGGBB.",
+  "states": ["q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7"],
+  "alphabet": ["#", "[0-9]|[a-f]|[A-F]"],
   "transitions": {
-    "q0": {"0": "q0", "1": "q0", "2": "q1"},
-    "q1": {"0": "q2", "1": "q0", "2": "q1"},
-    "q2": {"0": "q0", "1": "q3", "2": "q1"},
-    "q3": {"0": "q0", "1": "q0", "2": "q1"}
+    "q0": {"#": "q1"},
+    "q1": {"[0-9]|[a-f]|[A-F]": "q2"},
+    "q2": {"[0-9]|[a-f]|[A-F]": "q3"},
+    "q3": {"[0-9]|[a-f]|[A-F]": "q4"},
+    "q4": {"[0-9]|[a-f]|[A-F]": "q5"},
+    "q5": {"[0-9]|[a-f]|[A-F]": "q6"},
+    "q6": {"[0-9]|[a-f]|[A-F]": "q7"},
+    "q7": {}
   },
   "initial_state": "q0",
-  "final_states": ["q3"]
+  "final_states": ["q7"]
 }

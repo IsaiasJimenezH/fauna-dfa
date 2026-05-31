@@ -1,13 +1,21 @@
-
 {
-  "description": "Autómata que reconoce cadenas con cantidad de 1 múltiplo de 3.",
-  "states": ["q0", "q1", "q2"],
-  "alphabet": ["0", "1"],
+  "description": "Valida el formato de placa vehicular costarricense: 3 letras mayúsculas + 3 dígitos, o 6 dígitos.",
+  "states": ["q0", "qL1", "qL2", "qL3", "qLD1", "qLD2", "qN1", "qN2", "qN3", "qN4", "qN5", "qF"],
+  "alphabet": ["[A-Z]", "\\d"],
   "transitions": {
-    "q0": {"0": "q0", "1": "q1"},
-    "q1": {"0": "q1", "1": "q2"},
-    "q2": {"0": "q2", "1": "q0"}
+    "q0":   {"[A-Z]": "qL1", "\\d": "qN1"},
+    "qL1":  {"[A-Z]": "qL2"},
+    "qL2":  {"[A-Z]": "qL3"},
+    "qL3":  {"\\d": "qLD1"},
+    "qLD1": {"\\d": "qLD2"},
+    "qLD2": {"\\d": "qF"},
+    "qN1":  {"\\d": "qN2"},
+    "qN2":  {"\\d": "qN3"},
+    "qN3":  {"\\d": "qN4"},
+    "qN4":  {"\\d": "qN5"},
+    "qN5":  {"\\d": "qF"},
+    "qF":   {}
   },
   "initial_state": "q0",
-  "final_states": ["q0"]
+  "final_states": ["qF"]
 }
