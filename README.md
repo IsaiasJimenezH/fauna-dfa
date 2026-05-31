@@ -122,12 +122,6 @@ Como alternativa, se puede utilizar Anaconda si se desea trabajar con entornos a
 Opción A: clonar el repositorio con Git:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
-```
-
-Ejemplo:
-
-```bash
 git clone https://github.com/IsaiasJimenezH/fauna_1grupo_3pm.git
 ```
 
@@ -223,41 +217,6 @@ Si este comando falla, revisar que Graphviz esté instalado y agregado al `PATH`
 pip install -r requirements.txt
 ```
 
-## Instalación en macOS o Linux
-
-Desde la raíz del proyecto:
-
-```bash
-python3 -m venv venv
-```
-
-Activar el entorno:
-
-```bash
-source venv/bin/activate
-```
-
-Instalar dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-En macOS, si `pygraphviz` falla, primero se puede instalar Graphviz con Homebrew:
-
-```bash
-brew install graphviz
-```
-
-Luego instalar `pygraphviz` indicando las rutas de Graphviz:
-
-```bash
-pip install --config-settings="--global-option=build_ext" \
---config-settings="--global-option=-I$(brew --prefix graphviz)/include" \
---config-settings="--global-option=-L$(brew --prefix graphviz)/lib" \
-pygraphviz
-```
-
 ## Forma de uso
 
 Todos los comandos deben ejecutarse desde la raíz del proyecto.
@@ -275,101 +234,115 @@ Los comandos principales son:
 - `analize`
 - `compile`
 
-## Comando `run`
+## Autómatas de ejemplo incluidos
 
-El comando `run` ejecuta un DFA estándar con una cadena de entrada.
+Los archivos de ejemplo se encuentran en la carpeta `examples/`.
 
-Ejemplo:
+### `automata1.json` - Código de color hexadecimal
 
-```bash
-python src\dfa\fauna_main.py run --input 111 examples\automata2.json
-```
-
-Salida esperada:
+Valida un código de color hexadecimal en formato:
 
 ```text
-Accepted
+#RRGGBB
 ```
 
-Ejemplo de cadena rechazada:
-
-```bash
-python src\dfa\fauna_main.py run --input 11 examples\automata2.json
-```
-
-Salida esperada:
+Ejemplos aceptados:
 
 ```text
-Rejected
+#FFFFFF
+#000000
+#1a2B3c
+#A0F9C1
 ```
 
-## Comando `run` con tracing
-
-El tracing muestra el recorrido paso a paso del DFA.
-
-Ejemplo:
-
-```bash
-python src\dfa\fauna_main.py run --input 111 --trace examples\automata2.json
-```
-
-Salida esperada aproximada:
+Ejemplos rechazados:
 
 ```text
-Estado inicial: q0
-q0 --1--> q1
-q1 --1--> q2
-q2 --1--> q0
-Estado final: q0
-Resultado: Accepted
-Accepted
+FFFFFF
+#FFF
+#GGGGGG
+#12345
+#1234567
 ```
 
-## Comando `analize`
-
-El comando `analize` permite revisar propiedades de un DFA estándar.
-
-### Revisar completitud
-
-```bash
-python src\dfa\fauna_main.py analize --complete examples\automata2.json
-```
-
-Salida esperada si el DFA es completo:
+Este autómata es extendido porque usa expresiones como:
 
 ```text
-El DFA es completo.
+[0-9]|[a-f]|[A-F]
 ```
 
-Si el DFA no es completo, se imprimen las transiciones faltantes.
+Por eso, antes de ejecutarlo con `run`, se recomienda compilarlo.
 
-### Revisar estados inalcanzables
+### `automata2.json` - Placa vehicular costarricense
 
-```bash
-python src\dfa\fauna_main.py analize --unreachable examples\automata2.json
-```
-
-Si no existen estados inalcanzables, se muestra:
+Valida dos formatos de placa vehicular costarricense:
 
 ```text
-No hay estados inalcanzables.
+ABC123
+123456
 ```
 
-Si existen, se imprime la lista de estados.
+El primer formato contiene 3 letras mayúsculas seguidas de 3 dígitos.  
+El segundo formato contiene 6 dígitos.
 
-### Revisar estados inútiles
-
-```bash
-python src\dfa\fauna_main.py analize --useless examples\automata2.json
-```
-
-Si no existen estados inútiles, se muestra:
+Ejemplos aceptados:
 
 ```text
-No hay estados inútiles.
+ABC123
+BCR456
+999999
+123456
 ```
 
-Si existen, se imprime la lista de estados.
+Ejemplos rechazados:
+
+```text
+abc123
+AB1234
+ABC12
+A1B2C3
+12345
+```
+
+Este autómata es extendido porque usa expresiones como:
+
+```text
+[A-Z]
+\d
+```
+
+Por eso, antes de ejecutarlo con `run`, se recomienda compilarlo.
+
+### `automata3.json` - Correo electrónico básico
+
+Valida un formato básico de correo electrónico.
+
+Ejemplos aceptados:
+
+```text
+usuario@example.com
+usuario@example.com
+usuario@example.com
+```
+
+Ejemplos rechazados:
+
+```text
+@correo.com
+usuario@
+usuario@example.com
+usuario@.
+```
+
+Este autómata es extendido porque usa expresiones como:
+
+```text
+[a-z]|[A-Z]|[0-9]|$|_
+\.
+@
+```
+
+Por eso, antes de ejecutarlo con `run`, se recomienda compilarlo.
 
 ## Comando `compile`
 
@@ -387,7 +360,31 @@ Un DFA extendido puede tener transiciones con expresiones SRE como:
 - `|`
 - `[^a-z]`
 
-Ejemplo:
+### Compilar el autómata hexadecimal
+
+```bash
+python src\dfa\fauna_main.py compile examples\automata1.json --o examples\automata1_compiled.json
+```
+
+Salida esperada:
+
+```text
+DFA compilado guardado en: examples\automata1_compiled.json
+```
+
+### Compilar el autómata de placas
+
+```bash
+python src\dfa\fauna_main.py compile examples\automata2.json --o examples\automata2_compiled.json
+```
+
+Salida esperada:
+
+```text
+DFA compilado guardado en: examples\automata2_compiled.json
+```
+
+### Compilar el autómata de correo
 
 ```bash
 python src\dfa\fauna_main.py compile examples\automata3.json --o examples\automata3_compiled.json
@@ -399,9 +396,125 @@ Salida esperada:
 DFA compilado guardado en: examples\automata3_compiled.json
 ```
 
-El archivo generado `automata3_compiled.json` ya puede usarse con `run`, `analize` o `view`.
+Los archivos generados pueden usarse con `run`, `analize` o `view`.
 
-## Ejecutar un DFA compilado
+## Comando `run`
+
+El comando `run` ejecuta un DFA estándar con una cadena de entrada.
+
+Como los autómatas de ejemplo son extendidos, primero deben compilarse y luego ejecutarse sobre el archivo compilado.
+
+### Ejecutar el autómata hexadecimal
+
+Primero compilar:
+
+```bash
+python src\dfa\fauna_main.py compile examples\automata1.json --o examples\automata1_compiled.json
+```
+
+Luego ejecutar una cadena aceptada:
+
+```bash
+python src\dfa\fauna_main.py run --input #1a2B3c examples\automata1_compiled.json
+```
+
+Salida esperada:
+
+```text
+Accepted
+```
+
+Ejemplo de cadena rechazada:
+
+```bash
+python src\dfa\fauna_main.py run --input #GGGGGG examples\automata1_compiled.json
+```
+
+Salida esperada:
+
+```text
+Rejected
+```
+
+### Ejecutar el autómata de placas
+
+Primero compilar:
+
+```bash
+python src\dfa\fauna_main.py compile examples\automata2.json --o examples\automata2_compiled.json
+```
+
+Luego ejecutar una placa aceptada:
+
+```bash
+python src\dfa\fauna_main.py run --input ABC123 examples\automata2_compiled.json
+```
+
+Salida esperada:
+
+```text
+Accepted
+```
+
+Ejemplo de placa numérica aceptada:
+
+```bash
+python src\dfa\fauna_main.py run --input 123456 examples\automata2_compiled.json
+```
+
+Salida esperada:
+
+```text
+Accepted
+```
+
+Ejemplo de placa rechazada:
+
+```bash
+python src\dfa\fauna_main.py run --input abc123 examples\automata2_compiled.json
+```
+
+Salida esperada:
+
+```text
+Rejected
+```
+
+### Ejecutar el autómata de correo
+
+Primero compilar:
+
+```bash
+python src\dfa\fauna_main.py compile examples\automata3.json --o examples\automata3_compiled.json
+```
+
+Luego ejecutar un correo aceptado:
+
+```bash
+python src\dfa\fauna_main.py run --input usuario@example.com examples\automata3_compiled.json
+```
+
+Salida esperada:
+
+```text
+Accepted
+```
+
+Ejemplo de correo rechazado:
+
+```bash
+python src\dfa\fauna_main.py run --input usuario@ examples\automata3_compiled.json
+```
+
+Salida esperada:
+
+```text
+Rejected
+```
+
+## Comando `run` con tracing
+
+El tracing muestra el recorrido paso a paso del DFA.
 
 Ejemplo con el autómata de correo:
 
@@ -419,11 +532,85 @@ Resultado: Accepted
 Accepted
 ```
 
+## Comando `analize`
+
+El comando `analize` permite revisar propiedades de un DFA estándar.
+
+Se recomienda usarlo sobre archivos ya compilados.
+
+### Revisar completitud
+
+```bash
+python src\dfa\fauna_main.py analize --complete examples\automata3_compiled.json
+```
+
+Si el DFA es completo, se muestra:
+
+```text
+El DFA es completo.
+```
+
+Si el DFA no es completo, se imprimen las transiciones faltantes.
+
+### Revisar estados inalcanzables
+
+```bash
+python src\dfa\fauna_main.py analize --unreachable examples\automata3_compiled.json
+```
+
+Si no existen estados inalcanzables, se muestra:
+
+```text
+No hay estados inalcanzables.
+```
+
+Si existen, se imprime la lista de estados.
+
+### Revisar estados inútiles
+
+```bash
+python src\dfa\fauna_main.py analize --useless examples\automata3_compiled.json
+```
+
+Si no existen estados inútiles, se muestra:
+
+```text
+No hay estados inútiles.
+```
+
+Si existen, se imprime la lista de estados.
+
 ## Comando `view`
 
 El comando `view` genera una imagen PNG del DFA.
 
-Ejemplo:
+Se recomienda visualizar un DFA estándar, es decir, un autómata ya compilado.
+
+### Visualizar el autómata hexadecimal
+
+```bash
+python src\dfa\fauna_main.py view --format png examples\automata1_compiled.json
+```
+
+Salida esperada:
+
+```text
+Imagen guardada en: examples\automata1_compiled.png
+```
+
+### Visualizar el autómata de placas
+
+```bash
+python src\dfa\fauna_main.py view --format png examples\automata2_compiled.json
+```
+
+Salida esperada:
+
+```text
+Imagen guardada en: examples\automata2_compiled.png
+```
+
+### Visualizar el autómata de correo
 
 ```bash
 python src\dfa\fauna_main.py view --format png examples\automata3_compiled.json
@@ -436,17 +623,6 @@ Imagen guardada en: examples\automata3_compiled.png
 ```
 
 Nota: este comando requiere que Graphviz y `pygraphviz` estén instalados correctamente.
-
-## Ejemplos incluidos
-
-Los archivos de ejemplo se encuentran en la carpeta `examples/`.
-
-Algunos ejemplos incluidos son:
-
-- `automata1.json`: autómata de ejemplo para visualización.
-- `automata2.json`: autómata estándar para pruebas de ejecución.
-- `automata3.json`: autómata extendido para validar un formato básico de correo electrónico.
-- `automata3_compiled.json`: versión compilada del autómata extendido.
 
 ## Pruebas
 
@@ -524,12 +700,6 @@ En Windows, se puede regenerar la documentación desde la carpeta `html/` con:
 make.bat html
 ```
 
-En macOS o Linux:
-
-```bash
-make html
-```
-
 ## Notas sobre el modelo propio
 
 El modelo propio de DFA se encuentra en:
@@ -594,7 +764,7 @@ Revisar que la ruta del archivo exista.
 Ejemplo correcto:
 
 ```bash
-python src\dfa\fauna_main.py run --input 111 examples\automata2.json
+python src\dfa\fauna_main.py run --input ABC123 examples\automata2_compiled.json
 ```
 
 ### Error: el archivo no contiene un JSON válido
@@ -619,6 +789,24 @@ Verificar que:
 - `pygraphviz` esté instalado.
 - El archivo JSON exista.
 - El DFA usado con `view` sea un DFA estándar o previamente compilado.
+
+### El comando `run` rechaza una cadena que debería aceptar
+
+Verificar que se esté ejecutando el archivo compilado.
+
+Por ejemplo, para el autómata de placas, usar:
+
+```bash
+python src\dfa\fauna_main.py run --input ABC123 examples\automata2_compiled.json
+```
+
+y no directamente:
+
+```bash
+python src\dfa\fauna_main.py run --input ABC123 examples\automata2.json
+```
+
+porque `automata2.json` contiene transiciones extendidas.
 
 ## Declaración Jurada de uso de IA
 
