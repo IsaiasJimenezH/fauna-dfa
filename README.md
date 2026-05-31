@@ -412,10 +412,10 @@ Primero compilar:
 python src\dfa\fauna_main.py compile examples\automata1.json --o examples\automata1_compiled.json
 ```
 
-Luego ejecutar una cadena aceptada:
+Luego ejecutar una cadena aceptada (se deberá agregar entre "" para no creer que "#" es por un comentario)
 
 ```bash
-python src\dfa\fauna_main.py run --input #1a2B3c examples\automata1_compiled.json
+python src\dfa\fauna_main.py run --input "#1a2B3c" examples\automata1_compiled.json
 ```
 
 Salida esperada:
@@ -427,7 +427,7 @@ Accepted
 Ejemplo de cadena rechazada:
 
 ```bash
-python src\dfa\fauna_main.py run --input #GGGGGG examples\automata1_compiled.json
+python src\dfa\fauna_main.py run --input "#GGGGGG" examples\automata1_compiled.json
 ```
 
 Salida esperada:
