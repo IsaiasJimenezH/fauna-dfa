@@ -9,6 +9,8 @@ import argparse
 import json
 import sys
 
+
+
 try:
     from src.dfa.analysis import missing_transitions, unreachable_states, useless_states
     from src.dfa.model import DFA
@@ -56,15 +58,30 @@ def run_command(args):
     :param args: Argumentos recibidos desde consola.
     :return: None.
     """
+    try:
+        from src.dfa.runner import run_dfa, run_range
+    except ModuleNotFoundError:
+        from runner import run_dfa, run_range
+
     dfa = DFA.from_json(args.json_path)
-    accepted = run_dfa(dfa, args.input, args.trace)
 
-    if accepted:
-        print("Accepted")
+    if args.range:
+        try:
+            run_range(dfa, args.range[0], args.range[1])
+        except ValueError as e:
+            print(f"Error: {e}")
     else:
-        print("Rejected")
+        try:
+            accepted = run_dfa(dfa, args.input, args.trace)
+            if accepted:
+                print("Accepted")
+            else:
+                print("Rejected")
+        except SyntaxError as e:
+            print(f"Error de sintaxis: {e}")
 
 
+        
 def analize_command(args):
     """
     Ejecuta el comando analize sobre un DFA estándar.
@@ -136,7 +153,8 @@ def build_parser():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser("run", help="Ejecuta un DFA con una cadena de entrada.")
-    run_parser.add_argument("--input", required=True, help="Cadena de entrada que se desea evaluar.")
+    run_parser.add_argument("--range", nargs=2, metavar=("START", "END"), help="Rango lexicográfico de cadenas a probar.")
+    run_parser.add_argument("--input", help="Cadena de entrada que se desea evaluar.")  
     run_parser.add_argument("--trace", action="store_true", help="Muestra el recorrido paso a paso.")
     run_parser.add_argument("json_path", help="Ruta del archivo JSON del DFA.")
 
