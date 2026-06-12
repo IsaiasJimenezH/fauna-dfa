@@ -412,7 +412,7 @@ Primero compilar:
 python src\dfa\fauna_main.py compile examples\automata1.json --o examples\automata1_compiled.json
 ```
 
-Luego ejecutar una cadena aceptada (se deberá agregar entre "" para no creer que "#" es por un comentario)
+Luego ejecutar una cadena aceptada (se deberá agregar entre "" para no interpretar a "#" como un comentario)
 
 ```bash
 python src\dfa\fauna_main.py run --input "#1a2B3c" examples\automata1_compiled.json
@@ -624,7 +624,9 @@ Imagen guardada en: examples\automata3_compiled.png
 
 Nota: este comando requiere que Graphviz y `pygraphviz` estén instalados correctamente.
 
-## Pruebas
+## Pruebas automatizadas
+
+Las pruebas son opcionales para ejecutar el programa, pero permiten verificar que los módulos funcionan correctamente.
 
 Las pruebas se encuentran en la carpeta `tests/`.
 
