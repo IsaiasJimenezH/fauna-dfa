@@ -424,7 +424,7 @@ Salida esperada:
 Accepted
 ```
 
-Ejemplo de cadena rechazada:
+Ejemplo de cadena con símbolo no definido en el alfabeto:
 
 ```bash
 python src\dfa\fauna_main.py run --input "#GGGGGG" examples\automata1_compiled.json
@@ -433,7 +433,7 @@ python src\dfa\fauna_main.py run --input "#GGGGGG" examples\automata1_compiled.j
 Salida esperada:
 
 ```text
-Rejected
+Error de sintaxis: Símbolo 'G' no definido en el alfabeto del DFA.
 ```
 
 ### Ejecutar el autómata de placas
@@ -468,7 +468,7 @@ Salida esperada:
 Accepted
 ```
 
-Ejemplo de placa rechazada:
+Ejemplo de placa con símbolo no definido en el alfabeto:
 
 ```bash
 python src\dfa\fauna_main.py run --input abc123 examples\automata2_compiled.json
@@ -477,7 +477,20 @@ python src\dfa\fauna_main.py run --input abc123 examples\automata2_compiled.json
 Salida esperada:
 
 ```text
-Rejected
+Error de sintaxis: Símbolo 'a' no definido en el alfabeto del DFA.
+```
+
+Ejemplo de placa incompleta:
+
+```bash
+python src\dfa\fauna_main.py run --input ABC1 examples\automata2_compiled.json
+```
+
+Salida esperada
+Salida esperada
+
+```text
+Error de sintaxis: Cadena incompleta o no aceptada. Terminó en el estado qLD1.
 ```
 
 ### Ejecutar el autómata de correo
@@ -500,7 +513,7 @@ Salida esperada:
 Accepted
 ```
 
-Ejemplo de correo rechazado:
+Ejemplo de correo incompleto o no aceptado:
 
 ```bash
 python src\dfa\fauna_main.py run --input usuario@ examples\automata3_compiled.json
@@ -509,7 +522,7 @@ python src\dfa\fauna_main.py run --input usuario@ examples\automata3_compiled.js
 Salida esperada:
 
 ```text
-Rejected
+Error de sintaxis: Cadena incompleta o no aceptada. Terminó en el estado q3.
 ```
 
 ## Comando `run` con tracing

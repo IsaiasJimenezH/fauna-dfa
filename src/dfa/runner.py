@@ -36,6 +36,10 @@ def run_dfa(dfa, input_string, trace=False):
             print(f"{current_state} --{symbol}--> {next_state}")
         current_state = next_state
     accepted = dfa.is_final(current_state)
+
+    if not accepted:
+        raise SyntaxError(f"Cadena incompleta o no aceptada. Terminó en el estado {current_state}.")
+
     if trace:
         print(f"Estado final: {current_state}")
         if accepted:
