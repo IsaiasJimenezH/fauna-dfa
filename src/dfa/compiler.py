@@ -8,7 +8,10 @@ Semestre: I-2026
 """
 
 import string
-from model import DFA
+if __package__:
+    from .model import DFA
+else:
+    from model import DFA
 
 # Vocabulario estándar
 VOCABULARY = (

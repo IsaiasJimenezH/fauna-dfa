@@ -6,6 +6,8 @@ Autores: Isabel Salazar Castillo, Isaias Jiménez Herrera, José Daniel Morales 
 Semestre: I-2026
 """
 
+import pytest
+
 from src.dfa.model import DFA
 from src.dfa.runner import run_dfa
 
@@ -57,9 +59,12 @@ def test_runner_rejects_invalid_strings():
     """
     dfa = create_test_dfa()
 
-    assert run_dfa(dfa, "1") is False
-    assert run_dfa(dfa, "11") is False
-    assert run_dfa(dfa, "1111") is False
+    with pytest.raises(SyntaxError, match="Cadena incompleta o no aceptada"):
+        run_dfa(dfa, "1")
+    with pytest.raises(SyntaxError, match="Cadena incompleta o no aceptada"):
+        run_dfa(dfa, "11")
+    with pytest.raises(SyntaxError, match="Cadena incompleta o no aceptada"):
+        run_dfa(dfa, "1111")
 
 
 def test_runner_rejects_symbols_outside_alphabet():
@@ -68,8 +73,10 @@ def test_runner_rejects_symbols_outside_alphabet():
     """
     dfa = create_test_dfa()
 
-    assert run_dfa(dfa, "112") is False
-    assert run_dfa(dfa, "10A") is False
+    with pytest.raises(SyntaxError, match="no definido en el alfabeto"):
+        run_dfa(dfa, "112")
+    with pytest.raises(SyntaxError, match="no definido en el alfabeto"):
+        run_dfa(dfa, "10A")
 
 
 def test_runner_rejects_missing_transition():
