@@ -1,5 +1,9 @@
 # FAuna - Experimentos con Autómatas Finitos
 
+Aplicación académica de consola para compilar, ejecutar, analizar y visualizar autómatas finitos deterministas (DFA), con un modelo propio en Python, pruebas automatizadas y ejemplos JSON.
+
+**Tecnologías:** Python, Graphviz, PyGraphviz, pytest y Sphinx.
+
 ## Descripción
 
 FAuna es una aplicación de consola desarrollada en Python para trabajar con autómatas finitos deterministas, conocidos como DFA.
@@ -27,7 +31,7 @@ Semestre I-2026.
 - Estructura del proyecto configurada en Git/GitHub.
 - Módulo `fauna_main.py` funcional para leer autómatas en JSON y generar PNG.
 - Tres autómatas de ejemplo incluidos en `examples/`.
-- Documentación automática generada con Sphinx en la carpeta `html/`.
+- Fuentes de documentación Sphinx disponibles en la carpeta `html/`.
 
 ### Sprint 2
 
@@ -59,7 +63,7 @@ fauna/
 │   ├── fauna_main.rst
 │   ├── model.rst
 │   ├── runner.rst
-│   └── _build/
+│   └── conf.py
 │
 ├── src/
 │   └── dfa/
@@ -83,7 +87,7 @@ fauna/
 
 ## Requisitos del sistema
 
-El proyecto está pensado para ejecutarse como aplicación de consola en Windows, usando CMD o PowerShell.
+El proyecto se puede ejecutar desde la consola. Los comandos detallados utilizan CMD o PowerShell en Windows; en macOS/Linux utiliza rutas con / y activa el entorno virtual con `source .venv/bin/activate`.
 
 Requisitos:
 
@@ -116,6 +120,25 @@ Durante la instalación de Graphviz también se recomienda marcar o configurar l
 Como alternativa, se puede utilizar Anaconda si se desea trabajar con entornos aislados.
 
 ## Instalación desde cero en Windows
+
+### Inicio rápido en macOS o Linux
+
+Instala Graphviz mediante el gestor de paquetes del sistema y ejecuta desde la carpeta del proyecto:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/dfa/fauna_main.py compile examples/automata3.json --o examples/automata3_compiled.json
+python src/dfa/fauna_main.py run --input usuario@example.com examples/automata3_compiled.json
+python -m pytest tests
+```
+
+La documentación HTML se puede generar localmente con:
+
+```bash
+python -m sphinx -b html html html/_build/html
+```
 
 ### 1. Obtener el proyecto
 
@@ -539,7 +562,7 @@ Salida esperada aproximada:
 
 ```text
 Estado inicial: q0
-... (recorrido de cada simbolo)
+... (recorrido de cada símbolo)
 Estado final: q4
 Resultado: Accepted
 Accepted
