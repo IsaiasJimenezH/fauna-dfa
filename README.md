@@ -1,5 +1,7 @@
 # FAuna - Experimentos con Autómatas Finitos
 
+Versión de portafolio de un proyecto académico en equipo.
+
 Aplicación académica de consola para compilar, ejecutar, analizar y visualizar autómatas finitos deterministas (DFA), con un modelo propio en Python, pruebas automatizadas y ejemplos JSON.
 
 **Tecnologías:** Python, Graphviz, PyGraphviz, pytest y Sphinx.
@@ -145,13 +147,13 @@ python -m sphinx -b html html html/_build/html
 Opción A: clonar el repositorio con Git:
 
 ```bash
-git clone https://github.com/IsaiasJimenezH/fauna_1grupo_3pm.git
+git clone https://github.com/IsaiasJimenezH/fauna-dfa.git
 ```
 
 Luego ingresar a la carpeta del proyecto:
 
 ```bash
-cd fauna_1grupo_3pm
+cd fauna-dfa
 ```
 
 Opción B: descargar el ZIP del proyecto, descomprimirlo e ingresar a la carpeta raíz del proyecto.
